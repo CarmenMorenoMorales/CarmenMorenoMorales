@@ -1,8 +1,8 @@
 /* =========================================================
    Carmen Moreno Morales — Portfolio
    Script único: menú móvil, carrusel de proyectos, detalle de
-   proyecto (con enlace propio por URL), lightbox de fotos,
-   animaciones de entrada y año del pie.
+   proyecto (con enlace propio por URL), visor de fotos con
+   navegación, animaciones de entrada y año del pie.
    ========================================================= */
 
 (function () {
@@ -102,6 +102,7 @@
     var anterior = carrusel.querySelector('.carrusel__btn--anterior');
     var siguiente = carrusel.querySelector('.carrusel__btn--siguiente');
     var contenedorPuntos = carrusel.querySelector('.carrusel__puntos');
+    var contador = carrusel.querySelector('.carrusel__contador');
     var puntos = [];
 
     if (contenedorPuntos) {
@@ -140,6 +141,7 @@
       puntos.forEach(function (punto, j) {
         punto.setAttribute('aria-current', String(j === i));
       });
+      if (contador) contador.textContent = (i + 1) + ' / ' + items.length;
       if (anterior) anterior.disabled = pista.scrollLeft <= 4;
       if (siguiente) {
         // Margen de 4px: los navegadores no siempre llegan al máximo exacto
@@ -252,28 +254,76 @@
     }
   }
 
-  /* ---------- Lightbox de fotos ---------- */
+  /* ---------- Visor de fotos ----------
+     Las fotos de un mismo contenedor [data-galeria] forman una serie: se
+     recorren con las flechas, el teclado o deslizando el dedo. */
   var lightbox = document.getElementById('lightbox');
 
   if (lightbox) {
     var marcoLightbox = lightbox.querySelector('.lightbox__marco');
     var pieLightbox = lightbox.querySelector('.lightbox__pie');
     var cerrarLightbox = lightbox.querySelector('.lightbox__cerrar');
-    var focoLightbox = null;
+    var serie = [];
+    var posicion = 0;
 
-    var abrirFoto = function (disparador) {
-      var ruta = disparador.getAttribute('data-imagen');
-      if (!ruta) return;
+    var crearFlecha = function (clase, etiqueta, icono, paso) {
+      var boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'lightbox__nav ' + clase;
+      boton.setAttribute('aria-label', etiqueta);
+      boton.innerHTML = '<i class="fas ' + icono + '" aria-hidden="true"></i>';
+      boton.addEventListener('click', function () { mover(paso); });
+      lightbox.appendChild(boton);
+      return boton;
+    };
 
-      focoLightbox = disparador;
+    var contadorFotos = document.createElement('p');
+    contadorFotos.className = 'lightbox__contador';
+    contadorFotos.setAttribute('aria-live', 'polite');
+    lightbox.appendChild(contadorFotos);
+
+    var flechaAnterior = crearFlecha('lightbox__nav--ant', 'Foto anterior', 'fa-arrow-left', -1);
+    var flechaSiguiente = crearFlecha('lightbox__nav--sig', 'Foto siguiente', 'fa-arrow-right', 1);
+
+    var pintar = function () {
+      var disparador = serie[posicion];
+      var titulo = disparador.getAttribute('data-titulo') || '';
+
       marcoLightbox.innerHTML = '';
-
       var img = document.createElement('img');
-      img.src = ruta;
-      img.alt = disparador.getAttribute('data-titulo') || '';
+      img.src = disparador.getAttribute('data-imagen');
+      img.alt = disparador.getAttribute('data-alt') || titulo;
       marcoLightbox.appendChild(img);
 
-      if (pieLightbox) pieLightbox.textContent = disparador.getAttribute('data-titulo') || '';
+      if (pieLightbox) pieLightbox.textContent = titulo;
+
+      var varias = serie.length > 1;
+      flechaAnterior.hidden = !varias;
+      flechaSiguiente.hidden = !varias;
+      contadorFotos.hidden = !varias;
+      contadorFotos.textContent = (posicion + 1) + ' / ' + serie.length;
+
+      // La siguiente se descarga ya, para que el paso sea inmediato
+      if (varias) {
+        new Image().src = serie[(posicion + 1) % serie.length].getAttribute('data-imagen');
+      }
+    };
+
+    var mover = function (paso) {
+      if (serie.length < 2) return;
+      posicion = (posicion + paso + serie.length) % serie.length;
+      pintar();
+    };
+
+    var abrirFoto = function (disparador) {
+      if (!disparador.getAttribute('data-imagen')) return;
+
+      var galeria = disparador.closest('[data-galeria]');
+      serie = galeria
+        ? Array.prototype.slice.call(galeria.querySelectorAll('[data-imagen]'))
+        : [disparador];
+      posicion = Math.max(0, serie.indexOf(disparador));
+      pintar();
 
       lightbox.hidden = false;
       document.body.classList.add('sin-scroll');
@@ -283,6 +333,8 @@
     };
 
     var cerrarFoto = function () {
+      // El foco vuelve a la miniatura de la foto que se estaba viendo
+      var volverA = serie[posicion];
       foco.soltar(lightbox);
       lightbox.classList.remove('visible');
       // Si hay un detalle abierto detrás, el scroll sigue bloqueado por él
@@ -292,7 +344,8 @@
         marcoLightbox.innerHTML = '';
         if (pieLightbox) pieLightbox.textContent = '';
       }, 300);
-      if (focoLightbox) { focoLightbox.focus(); focoLightbox = null; }
+      if (volverA) volverA.focus();
+      serie = [];
     };
 
     document.addEventListener('click', function (e) {
@@ -308,13 +361,33 @@
       if (e.target === lightbox) cerrarFoto();
     });
 
-    // El lightbox está por encima del detalle: se cierra él primero
+    // El visor está por encima del detalle: atiende él primero al teclado
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lightbox.hidden) {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') {
         e.stopImmediatePropagation();
         cerrarFoto();
+      } else if (e.key === 'ArrowRight') {
+        mover(1);
+      } else if (e.key === 'ArrowLeft') {
+        mover(-1);
       }
     }, true);
+
+    // Deslizar con el dedo
+    var toqueX = null, toqueY = null;
+    lightbox.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { toqueX = null; return; }
+      toqueX = e.touches[0].clientX;
+      toqueY = e.touches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+      if (toqueX === null) return;
+      var dx = e.changedTouches[0].clientX - toqueX;
+      var dy = e.changedTouches[0].clientY - toqueY;
+      toqueX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mover(dx < 0 ? 1 : -1);
+    }, { passive: true });
   }
 
   /* ---------- Animaciones de entrada ---------- */
