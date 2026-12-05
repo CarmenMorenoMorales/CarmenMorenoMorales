@@ -17,9 +17,6 @@
 
   <link rel="preload" href="css/fuentes/Aileron-Black.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/estilos.css" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        rel="stylesheet" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
@@ -30,6 +27,7 @@
       <ul class="nav__lista">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
+        <li><a href="fotografia.html">Fotografía</a></li>
         <li><a href="redes.html">Redes</a></li>
         <li><a href="curriculum.html">Currículum</a></li>
         <li><a href="contacto.html">Contacto</a></li>
@@ -49,9 +47,8 @@
 
     <section class="cabecera-pagina">
       <div class="contenedor">
-        <p class="etiqueta">Proyectos</p>
         <h1 class="cabecera-pagina__titulo titulo--desborde">Trabajo en imagen</h1>
-        <p class="entradilla">Pasa el carrusel y abre cualquier pieza para verla en detalle. Debajo está la filmografía completa con el puesto ocupado en cada rodaje.</p>
+        <p class="entradilla">Abre cualquier pieza para verla en detalle. Debajo está la filmografía completa con el puesto ocupado en cada rodaje.</p>
       </div>
     </section>
 
@@ -220,7 +217,7 @@
             <button class="carrusel__btn carrusel__btn--siguiente" type="button" aria-label="Proyecto siguiente">
               <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </button>
-            <div class="carrusel__puntos"></div>
+            <p class="carrusel__contador" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -230,7 +227,6 @@
     <section class="seccion seccion--alt">
       <div class="contenedor">
         <div class="encabezado-seccion revelar">
-          <p class="etiqueta">Trayectoria</p>
           <h2 class="titulo-seccion titulo--desborde">Filmografía completa</h2>
         </div>
 
@@ -365,7 +361,7 @@
           <h2 class="titulo-seccion titulo--desborde">En rodaje</h2>
         </div>
 
-        <div class="rodaje revelar">
+        <div class="rodaje revelar" data-galeria>
           <button class="marco marco--ancho" type="button" data-imagen="Fotos/acentos-02.jpg" data-titulo="Los acentos de tus ojos — Rodaje, 2025">
             <img src="Fotos/miniaturas/acentos-02.jpg" alt="Carmen operando la cámara durante un rodaje" loading="lazy" width="900" height="900" />
             <span class="marco__pie">Los acentos de tus ojos</span>

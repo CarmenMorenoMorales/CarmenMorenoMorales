@@ -17,9 +17,6 @@
 
   <link rel="preload" href="css/fuentes/Aileron-Black.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/estilos.css" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        rel="stylesheet" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
@@ -30,6 +27,7 @@
       <ul class="nav__lista">
         <li><a href="index.html" aria-current="page">Inicio</a></li>
         <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="fotografia.html">Fotografía</a></li>
         <li><a href="redes.html">Redes</a></li>
         <li><a href="curriculum.html">Currículum</a></li>
         <li><a href="contacto.html">Contacto</a></li>
@@ -51,7 +49,9 @@
     <section class="portada">
       <div class="portada__media">
         <picture>
+          <source media="(max-width: 860px)" type="image/webp" srcset="Fotos/carmen-portada-alta.webp" />
           <source media="(max-width: 860px)" srcset="Fotos/carmen-portada-alta.jpg" />
+          <source type="image/webp" srcset="Fotos/carmen-portada-ancha.webp" />
           <img src="Fotos/carmen-portada-ancha.jpg"
                alt="Carmen Moreno Morales operando una cámara de cine durante un rodaje en exteriores"
                width="2400" height="1350" fetchpriority="high" />
@@ -80,14 +80,100 @@
       <div class="contenedor">
         <div class="intro revelar">
           <div>
-            <p class="etiqueta">Sobre mí</p>
             <h2 class="titulo-seccion">Quién <br />soy</h2>
           </div>
 
           <div class="intro__texto">
             <p><strong>Graduada en Comunicación Audiovisual</strong> por la Universidad de Sevilla y <strong>máster en Dirección de Fotografía</strong> por School Training, Escuela de Cine y Sonido. Especializada en creación de contenido audiovisual, con experiencia en producción y edición de vídeo, fotografía y contenido para redes sociales.</p>
             <p>Organizada, creativa y resolutiva, acostumbrada a trabajar en equipo, adaptarme a distintos proyectos y tomar iniciativa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ============ DESTACADOS ============ -->
+    <section class="seccion seccion--alt">
+      <div class="contenedor">
+        <div class="cabecera-fila revelar">
+          <h2 class="titulo-seccion">Proyectos</h2>
+          <a class="enlace-flecha" href="proyectos.html">Ver todos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="destacados revelar">
+          <article class="ficha">
+            <a class="ficha__lanzar" href="proyectos.html#waltz" aria-label="Ver Waltz to my 宝贝">
+              <img class="ficha__img" src="Fotos/miniaturas/waltz-01.jpg" alt="Fotograma del videoclip Waltz to my 宝贝" loading="lazy" decoding="async" width="900" height="506" />
+              <span class="ficha__accion">Ver proyecto</span>
+            </a>
+            <div class="ficha__info">
+              <p class="ficha__meta">Videoclip · 2026</p>
+              <h3 class="ficha__titulo">Waltz to my 宝贝</h3>
+              <p class="ficha__rol">Dirección de fotografía y etalonaje</p>
+              <p class="ficha__prod">NVOH · La Colisión</p>
+            </div>
+          </article>
+          <article class="ficha">
+            <a class="ficha__lanzar" href="proyectos.html#brujas" aria-label="Ver Brujas">
+              <img class="ficha__img" src="Fotos/miniaturas/brujas-04.jpg" alt="Fotograma de la pieza de videoarte Brujas" loading="lazy" decoding="async" width="900" height="506" />
+              <span class="ficha__accion">Ver proyecto</span>
+            </a>
+            <div class="ficha__info">
+              <p class="ficha__meta">Videoarte · 2025</p>
+              <h3 class="ficha__titulo">Brujas</h3>
+              <p class="ficha__rol">Idea original · Dirección de fotografía · Etalonaje</p>
+              <p class="ficha__prod">La Colisión</p>
+            </div>
+          </article>
+          <article class="ficha">
+            <a class="ficha__lanzar" href="proyectos.html#acentos" aria-label="Ver Los acentos de tus ojos">
+              <img class="ficha__img" src="Fotos/miniaturas/acentos-05.jpg" alt="Fotograma del cortometraje Los acentos de tus ojos" loading="lazy" decoding="async" width="900" height="506" />
+              <span class="ficha__accion">Ver proyecto</span>
+            </a>
+            <div class="ficha__info">
+              <p class="ficha__meta">Cortometraje · 2025</p>
+              <h3 class="ficha__titulo">Los acentos de tus ojos</h3>
+              <p class="ficha__rol">Dirección de fotografía y etalonaje</p>
+              <p class="ficha__prod">4 fotogramas dentro</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOTOGRAFÍA ============ -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="cabecera-fila revelar">
+          <h2 class="titulo-seccion">Fotografía</h2>
+          <a class="enlace-flecha" href="fotografia.html">Ver todas <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="franja revelar">
+          <a href="fotografia.html" aria-label="Ver la sección de fotografía">
+            <img src="Fotos/fotografia/miniaturas/foto-06.jpg" alt="Persona sin camiseta y con el rostro cubierto ante un muro antiguo" loading="lazy" decoding="async" width="667" height="1000" />
+          </a>
+          <a href="fotografia.html" aria-label="Ver la sección de fotografía">
+            <img src="Fotos/fotografia/miniaturas/foto-07.jpg" alt="Pareja a contraluz mirándose de cerca" loading="lazy" decoding="async" width="667" height="1000" />
+          </a>
+          <a href="fotografia.html" aria-label="Ver la sección de fotografía">
+            <img src="Fotos/fotografia/miniaturas/foto-10.jpg" alt="Mujer con las manos sobre una bola de cristal entre velas negras" loading="lazy" decoding="async" width="667" height="1000" />
+          </a>
+          <a href="fotografia.html" aria-label="Ver la sección de fotografía">
+            <img src="Fotos/fotografia/miniaturas/foto-11.jpg" alt="Mujer alargando hacia la cámara una mano pintada de rojo" loading="lazy" decoding="async" width="667" height="1000" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CIERRE ============ -->
+    <section class="seccion cierre">
+      <div class="contenedor">
+        <div class="revelar">
+          <h2 class="titulo-seccion">¿Hablamos?</h2>
+          <p class="entradilla">Cortometraje, videoclip, videoarte o pieza de encargo: escríbeme y te respondo lo antes posible.</p>
+          <div class="cierre__acciones">
+            <a href="contacto.html" class="btn btn--primario">Contacto</a>
+            <a href="mailto:carmorenomorales@gmail.com" class="btn">carmorenomorales@gmail.com</a>
           </div>
         </div>
       </div>
